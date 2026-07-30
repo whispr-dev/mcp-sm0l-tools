@@ -1,0 +1,17 @@
+# config/plan.yml
+# Define jobs to run and their cadence (cron is handled externally; scheduler.py handles intervals).
+jobs:
+  - name: morning-digest
+    task: build_digest
+    every_minutes: 60
+    args:
+      sources: config/sources.yml
+      out: out/digest.html
+
+  - name: scrape-example
+    task: scrape_save
+    every_minutes: 30
+    args:
+      url: "https://example.com"
+      select: "a"
+      out: out/links.csv
